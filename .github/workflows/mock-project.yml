@@ -1,5 +1,6 @@
 # Unit 5 mock project (mock-project/): quality gates, then the suite in its container across a
-# persona x browser matrix, then one merged quality matrix.
+# persona x browser matrix (Chromium first; Firefox is local-only, see README), then one merged
+# quality matrix.
 #
 #   quality         lint, format, strict types, unit + plugin tests with a coverage ratchet,
 #                   requirement/finding coverage gate, workflow lint            (no browser)
@@ -77,7 +78,6 @@ jobs:
           - { label: performance_glitch_user-chromium, persona: performance_glitch_user, browser: chromium }
           - { label: error_user-chromium, persona: error_user, browser: chromium }
           - { label: visual_user-chromium, persona: visual_user, browser: chromium }
-          - { label: standard_user-firefox, persona: standard_user, browser: firefox }
           - { label: standard_user-webkit, persona: standard_user, browser: webkit }
           - { label: standard_user-Pixel-7, persona: standard_user, browser: chromium, device: Pixel 7 }
     env:
