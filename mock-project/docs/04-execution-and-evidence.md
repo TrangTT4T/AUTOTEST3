@@ -26,9 +26,9 @@ image whose digest is in the Dockerfile".
 ### CI pipeline (LO7 without AWS)
 
 ```
-quality ──► e2e matrix (8 containers in parallel) ──► quality-matrix
+quality ──► e2e matrix (7 containers in parallel) ──► quality-matrix
   lint            standard/problem/glitch/error/visual × chromium       merge traceability.json
-  mypy strict     standard × firefox, webkit                            of every run; exit 1 on
+  mypy strict     standard × webkit                                     of every run; exit 1 on
   unit+plugins    standard × Pixel 7 emulation                          any unexpected FAIL
   coverage ≥90 %  each: build image, run, verify manifest,
   req/finding gate      job summary, upload reports (14 days)
@@ -126,7 +126,7 @@ The course's reference design, and what replaces each part here:
 | Reference (AWS) | This project | Kept property | Given up |
 |---|---|---|---|
 | ECR + ECS/Fargate tasks | Docker image built per job, run on GitHub-hosted runners | isolated, disposable, parallel containers | autoscaling beyond the runner limit, private VPC |
-| Device Farm | Chromium, Firefox, WebKit + Pixel 7 emulation | cross-browser and mobile viewport coverage | real devices, real mobile networks |
+| Device Farm | Chromium, WebKit + Pixel 7 emulation (Firefox local only) | cross-browser and mobile viewport coverage | real devices, real mobile networks |
 | S3 evidence bucket with lifecycle | Actions artifacts with `retention-days` + SHA-256 manifest | retention, integrity check | object lock, cross-account access |
 | CloudWatch logs/metrics/alarms | JSON-lines logs, `perf.json`, job summaries, failing gates | searchable logs, per-run metrics | dashboards across runs, alarms (trend over time) |
 | IAM roles | `permissions: contents: read`, no cloud credentials at all | least privilege | — |

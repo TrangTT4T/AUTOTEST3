@@ -91,8 +91,8 @@ equal the highest band of its requirements (enforced at collection time).
 ## 4. Approach
 
 **Cross-platform.** One suite, many targets: personas × browsers × device emulation. The CI
-matrix runs all five usable personas on Chromium, `standard_user` on Firefox and WebKit, and a
-Pixel 7 emulation; every scenario also runs in a phone-sized touch context when tagged `@phone`.
+matrix runs all five usable personas on Chromium (the main target), `standard_user` on WebKit, and a
+Pixel 7 emulation; Firefox is optional and run locally (`--browser firefox`), not in CI; every scenario also runs in a phone-sized touch context when tagged `@phone`.
 
 **Levels.** Unit and plugin tests (no browser) guard the framework itself; BDD scenarios in a
 real browser test the product; the CI matrix and the merged quality matrix give the release view.
